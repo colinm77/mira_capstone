@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Project Intelligence Assistant</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~68ch) with full-width figures for the diagram and screenshots */
+:root {
+  --bg: #f6f8f7;
+  --surface: #ffffff;
+  --fg: #17211d;
+  --muted: #55625c;
+  --line: #a9b5af;
+  --rule: #dde4e0;
+  --accent: #1f6f5c;
+  --accent-tint: rgba(31, 111, 92, 0.10);
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111715; --surface: #18201d; --fg: #e3ebe7; --muted: #9aa8a1;
+    --line: #5d6b65; --rule: #2a3530; --accent: #5cc3a6; --accent-tint: rgba(92, 195, 166, 0.14);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111715; --surface: #18201d; --fg: #e3ebe7; --muted: #9aa8a1;
+  --line: #5d6b65; --rule: #2a3530; --accent: #5cc3a6; --accent-tint: rgba(92, 195, 166, 0.14);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.65 var(--body);
+  padding-inline: 20px; padding-block: 48px 80px;
+}
+main { max-width: 760px; margin-inline: auto; display: grid; gap: 56px; }
+section { display: grid; gap: 16px; min-width: 0; }
+header { display: grid; gap: 12px; padding-bottom: 32px; border-bottom: 1px solid var(--rule); }
+.eyebrow { font: 500 12px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.6rem; font-weight: 700; }
+h3 { font-size: 1.15rem; font-weight: 500; }
+p, ul, ol { margin: 0; max-width: 68ch; }
+ul, ol { padding-left: 1.25em; display: grid; gap: 8px; }
+.byline { color: var(--muted); font-size: 0.95rem; }
+.lede { font-size: 1.12rem; }
+strong { font-weight: 600; }
+code, .node { font-family: var(--mono); font-size: 0.88em; }
+a { color: var(--accent); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.94rem; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+tr:last-child td { border-bottom: 0; }
+th { font: 500 12px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+td.req { font-weight: 600; white-space: nowrap; }
+td.num { font-family: var(--mono); font-size: 0.88rem; white-space: nowrap; }
+figure { margin: 0; display: grid; gap: 10px; min-width: 0; }
+figcaption { color: var(--muted); font-size: 0.9rem; max-width: 68ch; }
+.diagram { overflow-x: auto; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 16px; }
+.diagram svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.shot { border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: #fff; }
+.shot img { display: block; width: 100%; height: auto; }
+.shots-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.callout { background: var(--accent-tint); border-left: 3px solid var(--accent); padding: 14px 18px; border-radius: 0 6px 6px 0; }
+.note { color: var(--muted); font-size: 0.95rem; border-top: 1px solid var(--rule); padding-top: 24px; }
+ol.next > li::marker { font-family: var(--mono); color: var(--accent); }
+@media (max-width: 480px) { body { padding-block: 32px 56px; } main { gap: 44px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Agentic AI project · n8n</p>
+    <h1>AI Project Intelligence Assistant</h1>
+    <p class="byline">Colin McGregor · November 2026</p>
+  </header>
+
+  <section id="summary">
+    <h2>Summary</h2>
+    <p class="lede"><strong>Objective.</strong> For the capstone of an applied agentic AI course, I built an AI assistant that helps Technical Project Managers (TPMs) plan projects, assess risks and report status. The course provided a fictional client project, an AI adoption programme at a logistics company, with four data files and 12 test requests. My goal was an assistant a TPM could trust in front of a client: every number exact, every claim traceable to the data, and nothing sent outside the team without a person's approval.</p>
+    <p><strong>What I accomplished.</strong> I built and tested a working system of five n8n workflows:</p>
+    <ul>
+      <li><strong>A router with four specialist agents.</strong> One Orchestrator call decides what the TPM is asking for and whether the request has enough detail. A Planner, Risk, Status or Stakeholder agent then answers, or the assistant asks for the missing details instead of guessing.</li>
+      <li><strong>Tools where code does the calculating.</strong> The agents never count tasks or compare dates. Code reads the project files, does the maths and hands the agent a small result to explain.</li>
+      <li><strong>Human approval for outside email.</strong> Stakeholder updates go to Slack with Approve and Decline buttons. Gmail sends only after the TPM clicks Approve.</li>
+      <li><strong>A measured quality jump.</strong> I built an evaluation workflow with 17 tests and two LLM judges, and checked every answer myself. The assistant went from 7 of 17 tests passing to 17 of 17, in three identical final runs.</li>
+      <li><strong>Low running cost.</strong> A project plan costs about a tenth of a cent. The most expensive request, a full risk assessment, costs about 1.5 cents.</li>
+    </ul>
+  </section>
+
+  <section id="problem">
+    <h2>The problem</h2>
+    <p>According to the course brief, the consulting firm's TPMs spend hours each week on documents that follow no common format:</p>
+    <ul>
+      <li><strong>Slow first drafts.</strong> A first project plan takes 3 to 4 hours, and every TPM structures one differently.</li>
+      <li><strong>Late warnings.</strong> A weekly status report takes 1 to 2 hours, and slipping tasks are often spotted too late.</li>
+      <li><strong>Inconsistent risk and stakeholder updates.</strong> Some projects have detailed risk matrices and others have none, and update emails are rewritten for each audience.</li>
+    </ul>
+    <p>A general chatbot doesn't solve this. A language model asked to count tasks or rank risks on its own will produce confident numbers that may be wrong, and a TPM can't put those in front of a client.</p>
+  </section>
+
+  <section id="built">
+    <h2>What I built</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Workflow</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td class="req">Main workflow</td><td>Takes a request from chat, the Monday schedule or a test run. The Orchestrator routes the request, one agent answers, and the answer is delivered to chat, a Google Doc or Slack</td></tr>
+          <tr><td class="req">Tools</td><td>Six tools the agents call: tasks, overdue or blocked tasks, milestones, risks, project description and timeline. Plain JavaScript, no AI</td></tr>
+          <tr><td class="req">Save Doc</td><td>Saves plans, risk assessments and status reports as formatted Google Docs</td></tr>
+          <tr><td class="req">Stakeholder Approval</td><td>Posts each email draft to Slack for Approve or Decline, redrafts from the TPM's feedback, and sends approved emails through Gmail</td></tr>
+          <tr><td class="req">Evaluation</td><td>Runs all 17 tests through the assistant, scores each answer with two judges and writes the results to a Google Sheet</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="callout"><strong>The experience:</strong> a TPM types "What are the top 3 risks for this project?" and within seconds gets three risks from the register, each with the live task signal behind it: a security task that is blocked, a gap analysis that is a week overdue, and a mitigation task due today. A request for a full plan or status report is also saved as a Google Doc. Every Monday at 9:00 a status report lands in Slack. A stakeholder email goes to Slack first and leaves only when the TPM approves the draft.</p>
+  </section>
+
+  <section id="architecture">
+    <h2>Architecture</h2>
+    <figure>
+      <div class="diagram">
+        <svg viewBox="0 0 760 590" role="img" aria-label="A request goes to the Orchestrator, which routes it to one of four agents or to Clarify. The agents call the tools, which read the project files and my config file. Answers go to a Google Doc and chat, and stakeholder emails go through Slack approval before Gmail." font-family="IBM Plex Sans, Segoe UI, sans-serif" font-size="13">
+          <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--line)"/></marker></defs>
+          <text x="24" y="30" font-size="15" font-weight="600" style="fill:var(--fg)">One router, four agents, and tools where code does the calculating</text>
+          <g style="fill:none;stroke:var(--line)" stroke-width="1.25">
+            <path d="M164 184H188" marker-end="url(#arrow)"/>
+            <path d="M338 184H360"/>
+            <path d="M360 84V276"/>
+            <path d="M360 84H384" marker-end="url(#arrow)"/>
+            <path d="M360 148H384" marker-end="url(#arrow)"/>
+            <path d="M360 212H384" marker-end="url(#arrow)"/>
+            <path d="M360 276H384" marker-end="url(#arrow)"/>
+            <path d="M263 212V268" marker-end="url(#arrow)"/>
+            <path d="M534 84H550V212H534"/>
+            <path d="M550 148H566" marker-end="url(#arrow)"/>
+            <path d="M534 276H566" marker-end="url(#arrow)"/>
+            <path d="M651 300V348" marker-end="url(#arrow)"/>
+            <path d="M420 300V412" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+            <path d="M318 508V468" marker-end="url(#arrow)"/>
+            <path d="M606 508V468" marker-end="url(#arrow)"/>
+          </g>
+          <g style="fill:none;stroke:var(--line)" stroke-width="1.25" stroke-dasharray="4 4">
+            <path d="M600 300V318H500V300" marker-end="url(#arrow)"/>
+            <path d="M94 412V212" marker-end="url(#arrow)"/>
+          </g>
+          <g style="fill:var(--surface);stroke:var(--line)" stroke-width="1.25">
+            <rect x="24" y="156" width="140" height="56" rx="8"/>
+            <rect x="188" y="156" width="150" height="56" rx="8"/>
+            <rect x="188" y="268" width="150" height="48" rx="8"/>
+            <rect x="384" y="60" width="150" height="48" rx="8"/>
+            <rect x="384" y="124" width="150" height="48" rx="8"/>
+            <rect x="384" y="188" width="150" height="48" rx="8"/>
+            <rect x="566" y="116" width="170" height="64" rx="8"/>
+            <rect x="566" y="252" width="170" height="48" rx="8"/>
+            <rect x="566" y="348" width="170" height="48" rx="8"/>
+            <rect x="188" y="508" width="260" height="56" rx="8"/>
+            <rect x="476" y="508" width="260" height="56" rx="8"/>
+            <rect x="24" y="412" width="140" height="152" rx="8"/>
+          </g>
+          <rect x="384" y="252" width="150" height="48" rx="8" style="fill:var(--accent-tint);stroke:var(--accent)" stroke-width="2"/>
+          <rect x="188" y="412" width="548" height="56" rx="8" style="fill:var(--accent-tint);stroke:var(--accent)" stroke-width="2"/>
+          <g text-anchor="middle" font-weight="600" style="fill:var(--fg)">
+            <text x="94" y="180">Request</text>
+            <text x="263" y="180">Orchestrator</text>
+            <text x="263" y="288">Clarify</text>
+            <text x="459" y="80">Planner</text>
+            <text x="459" y="144">Risk agent</text>
+            <text x="459" y="208">Status agent</text>
+            <text x="459" y="272">Stakeholder</text>
+            <text x="651" y="142">Google Doc + chat</text>
+            <text x="651" y="272">Slack: TPM approves</text>
+            <text x="651" y="368">Gmail sends</text>
+            <text x="462" y="436">Tools · code calculates, the LLM explains</text>
+            <text x="318" y="532">4 project files</text>
+            <text x="606" y="532">My config file</text>
+            <text x="94" y="480">Evaluation</text>
+          </g>
+          <g text-anchor="middle" font-size="11.5" style="fill:var(--muted)">
+            <text x="94" y="196">chat · Monday · test</text>
+            <text x="263" y="196">type + enough detail?</text>
+            <text x="263" y="304">asks, never guesses</text>
+            <text x="459" y="96">gpt-4o-mini</text>
+            <text x="459" y="160">gpt-4o</text>
+            <text x="459" y="224">gpt-4o</text>
+            <text x="459" y="288">gpt-4o-mini</text>
+            <text x="651" y="158">plan · risk · status</text>
+            <text x="651" y="288">Approve or Decline</text>
+            <text x="651" y="384">only after Approve</text>
+            <text x="462" y="452">tasks · overdue or blocked · milestones · risks · description · timeline</text>
+            <text x="318" y="548">description · timeline · risks · tasks</text>
+            <text x="606" y="548">as-of date · sprint · risk-to-task links</text>
+            <text x="94" y="498">17 tests</text>
+            <text x="94" y="514">2 judges</text>
+            <text x="94" y="530">my verdict</text>
+          </g>
+          <g font-size="11.5" style="fill:var(--muted)">
+            <text x="271" y="246">not enough detail</text>
+            <text x="300" y="76" text-anchor="middle">routes to one agent</text>
+            <text x="550" y="336" text-anchor="middle">Decline: redraft</text>
+            <text x="428" y="364">tool calls</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption>The Orchestrator sends each request to one agent, or to Clarify when details are missing. The agents get every fact from the tools, which read the four project files and my config file. Highlighted: the tools layer, and the Stakeholder agent, which can't send anything without the TPM's approval.</figcaption>
+    </figure>
+
+    <h3>The main workflow in n8n</h3>
+    <figure>
+      <div class="shot"><img src="screenshots/canvas_mira_main.png" alt="n8n canvas of the main workflow: chat, schedule and test triggers, the Orchestrator, Clarify, the four agents with their tools, and the delivery lanes" loading="lazy"></div>
+      <figcaption><span class="node">Main workflow</span>: triggers on the left, the Orchestrator and Clarify, the four agents with their tools in the middle, and delivery on the right.</figcaption>
+    </figure>
+    <div class="shots-pair">
+      <figure>
+        <div class="shot"><img src="screenshots/T7_top3_risk_response.png" alt="The assistant's chat answer to the top 3 risks question, naming three risks from the register with their task signals" loading="lazy"></div>
+        <figcaption>An answer in chat: the top 3 risks, each tied to a real task and date.</figcaption>
+      </figure>
+      <figure>
+        <div class="shot"><img src="screenshots/T12_stakeholder_email_approval_slack2.png" alt="Slack message with a stakeholder email draft and Approve and Decline buttons" loading="lazy"></div>
+        <figcaption>A stakeholder email waiting for the TPM in Slack. Nothing is sent until the TPM clicks Approve.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="decisions">
+    <h2>Key design decisions</h2>
+    <h3>How the system is built</h3>
+    <ul>
+      <li><strong>A router, not a chain of agents.</strong> Every request is one type: a plan, a risk question, a status report or an email. So one agent answers each request. That's cheaper and faster than agents calling each other, and each agent can be tested on its own.</li>
+      <li><strong>Structured retrieval through tools, not a vector database.</strong> The agent picks a tool and fills in the parameters, such as the sprint and status, and fixed code runs an exact filter over every row. Counting tasks, finding what's overdue or listing one sprint's work needs every matching row and an exact calculation. A vector search (RAG) returns only the few chunks most similar to the question, so the search can miss a row or confuse "Sprint 2" with "Sprint 3". Hybrid search matches exact terms better but still returns only the top matches. With tools, answers are complete and each agent sees only the data its job needs.</li>
+      <li><strong>n8n as the platform.</strong> I chose n8n over LangFlow for the built-in Google Drive, Docs, Slack and Gmail integrations, a built-in step that pauses for human approval, and built-in evaluation. LangFlow is stronger at tracing and RAG, which mattered less here: the data is small, and I added Langfuse tracing to n8n myself.</li>
+    </ul>
+    <h3>How answers stay accurate</h3>
+    <ul>
+      <li><strong>Code calculates, the LLM explains.</strong> Counting, filtering and date checks are plain JavaScript. The agent gets a small, exact result and only writes the explanation, so every number is right and every claim points to a task or risk ID.</li>
+      <li><strong>Risk ranking from real signals.</strong> The risk register has no likelihood or severity scores. I linked each risk to the tasks that mitigate it, so a risk rises to the top when its mitigation task is blocked or overdue, not when the model thinks the risk sounds serious.</li>
+      <li><strong>Ask, don't guess.</strong> When a request is too vague, such as "build a plan for a chatbot", the assistant asks for the scope, goals, timeline and team instead of inventing them.</li>
+    </ul>
+    <h3>How the system stays testable, affordable and safe</h3>
+    <ul>
+      <li><strong>A fixed "today" for testing.</strong> The project data is a snapshot, so I set the as-of date in a config file. Every test then has one right answer that stays valid from run to run. In real use the tools would read the system date.</li>
+      <li><strong>The right model for each agent.</strong> I started with gpt-4o-mini everywhere. Testing showed the Risk and Status agents making date and summary errors, so I moved only those two to gpt-4o, for about one cent more per request.</li>
+      <li><strong>A person approves every outside email.</strong> The approval step runs in its own workflow, started without waiting, because a Slack approval can take hours and the chat would otherwise hang. Test runs are tagged and can never reach Slack or Gmail.</li>
+    </ul>
+  </section>
+
+  <section id="quality">
+    <h2>How I measured quality</h2>
+    <p>The brief came with 12 test requests. I added 5 more so every agent faced its hardest case, usually a request for data that doesn't exist, such as an owner or a budget. Each answer is scored by two LLM judges (gpt-4.1):</p>
+    <ul>
+      <li><strong>Groundedness:</strong> did the assistant make anything up? The judge compares the answer with the data the tools returned.</li>
+      <li><strong>Correctness:</strong> did the assistant give the right answer? The judge checks the answer against a numbered list of what each test must include.</li>
+    </ul>
+    <p>I also reviewed every answer myself, and my verdict is the final one. I used one metric per core capability, and ran the final version three times to make sure the results were stable, not lucky.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Measure</th><th>Before fixes</th><th>Final (3 runs)</th><th>Target</th></tr></thead>
+        <tbody>
+          <tr><td class="req">Tests passed (my verdict)</td><td class="num">7 / 17</td><td class="num">17 / 17</td><td class="num">17 / 17</td></tr>
+          <tr><td class="req">Plan groundedness</td><td class="num">1.00</td><td class="num">1.00</td><td class="num">≥ 0.95</td></tr>
+          <tr><td class="req">Risk relevance</td><td class="num">0.60</td><td class="num">0.93</td><td class="num">≥ 0.9</td></tr>
+          <tr><td class="req">Status accuracy</td><td class="num">0.67</td><td class="num">1.00</td><td class="num">≥ 0.9</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Cost per request,</strong> measured from the token counts in n8n and checked against the OpenAI bill:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Request</th><th>Models</th><th>Cost</th></tr></thead>
+        <tbody>
+          <tr><td class="req">Clarifying questions</td><td>gpt-4o-mini</td><td class="num">$0.0002</td></tr>
+          <tr><td class="req">Stakeholder email</td><td>gpt-4o-mini</td><td class="num">$0.0005</td></tr>
+          <tr><td class="req">Project plan</td><td>gpt-4o-mini</td><td class="num">$0.001</td></tr>
+          <tr><td class="req">Status report</td><td>gpt-4o-mini + gpt-4o</td><td class="num">$0.011</td></tr>
+          <tr><td class="req">Risk assessment</td><td>gpt-4o-mini + gpt-4o</td><td class="num">$0.015</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>One full evaluation run of all 17 tests costs about $0.21, and the judges are about half of that.</p>
+    <figure>
+      <div class="shot"><img src="screenshots/results_summary_tab.png" alt="Google Sheet summary tab comparing the baseline and final runs: tests passed, the three metrics and judge agreement" loading="lazy"></div>
+      <figcaption>The results sheet: every run, every score and my verdict for each test.</figcaption>
+    </figure>
+  </section>
+
+  <section id="challenges">
+    <h2>Challenges and how I solved them</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Challenge</th><th>What I did</th></tr></thead>
+        <tbody>
+          <tr><td>At first the Correctness judge agreed with my own review on only 10 of 17 tests, because the judge passed answers that were missing required items</td><td>Rebuilt the judge five times, adding a scoring rubric, numbered criteria and quoted evidence, and froze the judge at 96% agreement before changing the assistant itself</td></tr>
+          <tr><td>Fixing one routing case in the Orchestrator prompt kept breaking another</td><td>Went back to the original prompt and moved the two problem decisions into code, which behaves the same way every time</td></tr>
+          <tr><td>The stakeholder email never mentioned an overdue task</td><td>Traced the cause to a missing tool, not the model: the Stakeholder agent couldn't see overdue tasks. Connecting the tool fixed the email</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>I made one change at a time, re-ran all 17 tests after each change and logged every result, so each improvement can be traced to its cause.</p>
+  </section>
+
+  <section id="results">
+    <h2>Results and what's next</h2>
+    <p><strong>Results.</strong> All 17 tests pass in three identical runs, with every number coming from code rather than the model. Core outputs are saved as Google Docs, a status report posts to Slack every Monday, and no email leaves without a person's approval. The whole system costs about a cent per request at its most expensive.</p>
+    <p><strong>Next steps I've designed:</strong></p>
+    <ol class="next">
+      <li><strong>Stop invented explanations.</strong> A stronger judge caught the stakeholder email giving a reason for a late task that isn't in the data. A prompt rule and a new test criterion would make the agent ask the task owner instead.</li>
+      <li><strong>Test a cheaper reasoning model.</strong> gpt-5.6-luna could make risk and status requests about 5 to 9 times cheaper than gpt-4o, by my estimate from measured token counts. I would first move the judge to a stronger model and check the new judge against my own verdicts, then keep the switch only if all 17 tests still pass.</li>
+      <li><strong>Test each audience.</strong> Add tests for a leadership, an engineering and a client version of the same update, so the difference can be measured.</li>
+      <li><strong>Harden the evaluation.</strong> Add a hold-out set of new tests, and a code check that flags any task or risk ID not in the data.</li>
+      <li><strong>Meet TPMs where they work.</strong> A Slack chat app, so TPMs can ask the assistant from Slack and follow up in the same thread.</li>
+    </ol>
+    <p><strong>Limits.</strong> The results come from one project and 17 tests, and the judges still need a person to confirm their verdicts.</p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills demonstrated</h2>
+    <ul>
+      <li><strong>Product thinking:</strong> started from the TPM's pain points, set success metrics before building, and traded a cent of cost for correct answers where accuracy mattered.</li>
+      <li><strong>Agentic AI design:</strong> a router with specialist agents, tool use, grounding rules and a human-in-the-loop approval step.</li>
+      <li><strong>Evaluation:</strong> ground-truth test sets, LLM judges calibrated against my own review, and regression runs after every change.</li>
+      <li><strong>Integration:</strong> Google Drive, Google Docs, Google Sheets, Slack with interactive buttons, Gmail, OpenAI and Langfuse tracing, all in n8n.</li>
+      <li><strong>Cost analysis:</strong> measured the cost of each request type and reconciled the numbers with the OpenAI bill.</li>
+      <li><strong>Communication:</strong> wrote the charter, PRD, evaluation plan and change log for the project.</li>
+    </ul>
+  </section>
+
+  <p class="note"><strong>About this project.</strong> I built this assistant as the capstone of the course <em>Applied Agentic AI for PMs/TPMs</em>. The client, project and data are fictional and come from the course brief. I used Claude as a coding and writing assistant: it wrote the JavaScript in the Code nodes and the prompts to my guidelines. I made the design decisions, built and connected the workflows, ran the tests and gave the final verdict on every answer. The full documentation, workflow exports and results are in the <a href="https://github.com/colinm77/mira_capstone">GitHub repository</a>.</p>
+</main>
+</body>
+</html>
