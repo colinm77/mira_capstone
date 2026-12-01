@@ -114,16 +114,16 @@ At first the Orchestrator made every routing decision itself. During evaluation,
 
 #### Source data
 
-Mira works from the 4 data files that came with the assignment (course `Resources/` folder), used unchanged:
+Mira works from the 4 data files that came with the assignment (course `Resources/` folder), used unchanged. Copies are in [data/source/](data/source/):
 
 | File | What it holds |
 |---|---|
-| `project_description.txt` | The ABCDE Ltd AI adoption project: goals, business areas, approach |
-| `project_timeline.csv` | 8 phases over 24 weeks, with key activities, milestones and deliverables |
-| `project_risks.csv` | Risk register R01–R10 (category, risk, impact, mitigation) |
-| `sample_task_board.csv` | 25 tasks T001–T025 (sprint, owner, status, priority, due date) |
+| [`project_description.txt`](data/source/project_description.txt) | The ABCDE Ltd AI adoption project: goals, business areas, approach |
+| [`project_timeline.csv`](data/source/project_timeline.csv) | 8 phases over 24 weeks, with key activities, milestones and deliverables |
+| [`project_risks.csv`](data/source/project_risks.csv) | Risk register R01–R10 (category, risk, impact, mitigation) |
+| [`sample_task_board.csv`](data/source/sample_task_board.csv) | 25 tasks T001–T025 (sprint, owner, status, priority, due date) |
 
-I stored copies in a Google Drive folder, [**Mira Project Files**](https://drive.google.com/drive/folders/1ReOQqjBqKNWq7hK-QW2ZZjTTwHMBMQ2P?usp=sharing) (view only). Its **Mira Reports** subfolder holds the Google Docs Mira saved (plans, risk assessments, status reports). I added `_mira` to some file names only to tell my copies apart; the contents are unchanged. My own addition is [`mira_config.json`](data/mira_config.json) (see below). The 12 brief test inputs come from the assignment's `eval_mira_inputs.txt` (see §2.5).
+I stored copies in a Google Drive folder, [**Mira Project Files**](https://drive.google.com/drive/folders/1ReOQqjBqKNWq7hK-QW2ZZjTTwHMBMQ2P?usp=sharing) (view only). Its **Mira Reports** subfolder holds the Google Docs Mira saved (plans, risk assessments, status reports). I added `_mira` to some file names only to tell my copies apart; the contents are unchanged. My own addition is [`mira_config.json`](data/mira_config.json) (see below). The 12 brief test inputs come from the assignment's [`eval_mira_inputs.txt`](data/source/eval_mira_inputs.txt) (see §2.5).
 
 #### Tools: code calculates, the LLM explains
 
@@ -645,7 +645,7 @@ Human approval stays on for every client-facing message in all stages.
 | [final-v1/](final-v1/) | Mira as frozen for the final runs: exports, prompts, code, models, 3 final runs with human review, and the full results sheet (`mira_eval_results.xlsx`) |
 | [judge-test/](judge-test/) | Side test: final-1 answers re-judged by gpt-5.6-luna (CSV + review page; also tab `judge-test-5.6-luna` in the results xlsx) |
 | [prompts/](prompts/) | Every prompt version (judges, Orchestrator, agents), old versions kept |
-| [data/](data/) | Answer key (`ground_truth.json`), my config, eval dataset, final judge criteria. Every run's results are in the [results xlsx](final-v1/mira_eval_results.xlsx) |
+| [data/](data/) | The course source files in [data/source/](data/source/) (the 4 project files and the 12 brief test inputs), answer key (`ground_truth.json`), my config, eval dataset, final judge criteria. Every run's results are in the [results xlsx](final-v1/mira_eval_results.xlsx) |
 | [scripts/](scripts/) | `json_to_csv.py` (ground truth → dataset) · `build_review.py` (results → HTML review page) · `extract_workflows.py` (exports → prompts, code, models) |
 | [openai_usage/](openai_usage/) | OpenAI token export for 2026-10-27, the source for the bill check and per-call costs (§2.6) |
 | [screenshots/](screenshots/) | Canvases, Mira in action, Slack approval, Langfuse traces, OpenAI usage |
@@ -654,8 +654,8 @@ Human approval stays on for every client-facing message in all stages.
 
 1. **Import** the 5 workflows from [final-v1/n8n_export/](final-v1/n8n_export/) into n8n.
 2. **Connect** credentials: OpenAI, Google Drive/Docs, Gmail, Slack, Langfuse. In Mira Stakeholder Approval, **set** the Gmail node's recipient (`pm@example.com` in the export) to your own address.
-3. **Upload** the source files (`project_description.txt`, `project_timeline.csv`, `project_risks.csv`, `sample_task_board.csv`) and [`mira_config.json`](data/mira_config.json) to a Google Drive folder, and point Mira Tools at it.
+3. **Upload** the 4 source files from [data/source/](data/source/) and [`mira_config.json`](data/mira_config.json) to a Google Drive folder, and point Mira Tools at it.
 4. **Publish** every workflow (sub-workflows run their published version).
 5. **Chat** with Mira main, or **run** Mira – Evaluation against the dataset ([final-v1/eval_dataset.csv](final-v1/eval_dataset.csv): 17 tests with `input`, `expected_output`, `criteria`, `metadata`; load it into the Google Sheet the Evaluation Trigger reads).
 
-Key assumptions: as-of date `2026-04-28` (end of Sprint 3) and project start `2026-03-30`. Source data comes from the course `Resources/` folder and is used unchanged.
+Key assumptions: as-of date `2026-04-28` (end of Sprint 3) and project start `2026-03-30`. Source data comes from the course `Resources/` folder and is used unchanged; copies are in [data/source/](data/source/).
