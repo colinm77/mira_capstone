@@ -84,7 +84,7 @@ ol.next > li::marker { font-family: var(--mono); color: var(--accent); }
 
   <section id="summary">
     <h2>Summary</h2>
-    <p class="lede"><strong>Objective.</strong> For the capstone of an applied agentic AI course, I built an AI assistant that helps Technical Project Managers (TPMs) plan projects, assess risks and report status. The course provided a fictional client project, an AI adoption programme at a logistics company, with four data files and 12 test requests. My goal was an assistant a TPM could trust in front of a client: every number exact, every claim traceable to the data, and nothing sent outside the team without a person's approval.</p>
+    <p class="lede"><strong>Objective.</strong> I built an AI assistant that helps Technical Project Managers (TPMs) plan projects, assess risks and report status. I worked from a fictional client project, an AI adoption programme at a logistics company, with four data files and 12 test requests. My goal was an assistant a TPM could trust in front of a client: every number exact, every claim traceable to the data, and nothing sent outside the team without a person's approval.</p>
     <p><strong>What I accomplished.</strong> I built and tested a working system of five n8n workflows:</p>
     <ul>
       <li><strong>A router with four specialist agents.</strong> One Orchestrator call decides what the TPM is asking for and whether the request has enough detail. A Planner, Risk, Status or Stakeholder agent then answers, or the assistant asks for the missing details instead of guessing.</li>
@@ -97,7 +97,7 @@ ol.next > li::marker { font-family: var(--mono); color: var(--accent); }
 
   <section id="problem">
     <h2>The problem</h2>
-    <p>According to the course brief, the consulting firm's TPMs spend hours each week on documents that follow no common format:</p>
+    <p>In the scenario, the consulting firm's TPMs spend hours each week on documents that follow no common format:</p>
     <ul>
       <li><strong>Slow first drafts.</strong> A first project plan takes 3 to 4 hours, and every TPM structures one differently.</li>
       <li><strong>Late warnings.</strong> A weekly status report takes 1 to 2 hours, and slipping tasks are often spotted too late.</li>
@@ -253,7 +253,7 @@ ol.next > li::marker { font-family: var(--mono); color: var(--accent); }
 
   <section id="quality">
     <h2>How I measured quality</h2>
-    <p>The brief came with 12 test requests. I added 5 more so every agent faced its hardest case, usually a request for data that doesn't exist, such as an owner or a budget. Each answer is scored by two LLM judges (gpt-4.1):</p>
+    <p>The project came with 12 test requests. I added 5 more so every agent faced its hardest case, usually a request for data that doesn't exist, such as an owner or a budget. Each answer is scored by two LLM judges (gpt-4.1):</p>
     <ul>
       <li><strong>Groundedness:</strong> did the assistant make anything up? The judge compares the answer with the data the tools returned.</li>
       <li><strong>Correctness:</strong> did the assistant give the right answer? The judge checks the answer against a numbered list of what each test must include.</li>
